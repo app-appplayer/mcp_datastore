@@ -1,0 +1,30 @@
+name: mcp_datastore
+description: >
+  Policy-gated data-interface layer for the MCP ecosystem — a unified
+  capability surface over persistent, addressable data stores. Filesystem
+  (fs.*) is built in; relational / document databases (db.*) plug in as
+  sibling adapter packages. Deny-by-default policy, plan-commit for
+  destructive ops, path-jailed filesystem access.
+version: 0.1.0
+homepage: https://app-appplayer.github.io/makemind
+repository: https://github.com/app-appplayer/mcp_datastore
+issue_tracker: https://github.com/app-appplayer/mcp_datastore/issues
+
+topics:
+  - mcp
+  - datastore
+  - filesystem
+  - database
+  - capability
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  meta: ^1.15.0
+  path: ^1.9.0
+  mcp_bundle: ^0.4.5
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.24.0
