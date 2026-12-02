@@ -5,7 +5,7 @@ description: >
   (fs.*) is built in; relational / document databases (db.*) plug in as
   sibling adapter packages. Deny-by-default policy, plan-commit for
   destructive ops, path-jailed filesystem access.
-version: 0.1.0
+version: 0.1.1
 homepage: https://app-appplayer.github.io/makemind
 repository: https://github.com/app-appplayer/mcp_datastore
 issue_tracker: https://github.com/app-appplayer/mcp_datastore/issues
@@ -23,7 +23,7 @@ environment:
 dependencies:
   meta: ^1.15.0
   path: ^1.9.0
-  mcp_bundle: ^0.4.5
+  mcp_bundle: ^0.4.16
 
 dev_dependencies:
   lints: ^5.0.0

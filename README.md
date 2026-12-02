@@ -31,6 +31,8 @@ SQL rows.
   uses.
 
 ```dart
+import 'package:mcp_datastore/mcp_datastore.dart';
+
 final registry = DatasourceRegistry()
   ..register(FilesystemSource(id: 'ws', root: '/path/to/workspace'));
 final tools = DatastoreTools(registry: registry, policy: DatastorePolicy());
@@ -40,12 +42,22 @@ final tools = DatastoreTools(registry: registry, policy: DatastorePolicy());
 
 ## Policy
 
-Access control is deny-by-default: a request runs only when its role is
-permitted, and destructive verbs (delete / drop / overwrite) are gated behind
-an explicit commit (plan→commit). Filesystem access is jailed to an allowed
-root; database access supports table allowlists, read/write separation,
-row-level rules, and transaction policy. Every denial surfaces as a coded
-result, never a host exception.
+A request carries the caller's role (`DatastoreTools(role: ...)`). A caller
+with a role runs only when the role is in the policy's allowlist; a caller
+with no role (`null`) is an unscoped, trusted caller and is not checked
+against the allowlist. Destructive verbs (`fs.remove`) return `needs_commit`
+unless the policy is built with `requireCommitForDestructive: false`; the tool
+surface has no commit argument yet, so a host that needs `fs.remove` turns the
+gate off. Every denial surfaces as a coded result, never a host exception, and
+the `audit` hook sees every decision.
+
+Filesystem access is jailed to the source's root by a path check: a path that
+leaves the root (`..`, an absolute path elsewhere) is refused. The check is on
+the text of the path, so a symbolic link inside the root can lead outside it.
+`db.query` hands the statement to the database as given, so a statement that
+writes also runs through it; table allowlists, row-level rules and transaction
+policy are not implemented. `fs.write` / `fs.move` over an existing path
+replace it without the commit gate.
 
 ## Portability
 
@@ -61,6 +73,12 @@ The same surface serves every consumer through the policy core:
 - **Apps** via the runtime tool-action dispatch.
 - **Agents** (local or remote over the host MCP endpoint) via the registered
   `<namespace>.<verb>` tools.
+
+## Learn more
+
+- **Samples** — runnable examples: [github.com/makemind-academy](https://github.com/makemind-academy)
+- **Lessons** — step-by-step courses: [academy.makemind.dev](https://academy.makemind.dev)
+- **Magazine** — articles and case studies: [makemind.dev](https://makemind.dev)
 
 ## License
 

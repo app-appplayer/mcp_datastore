@@ -1,3 +1,9 @@
+## 0.1.1 - 2026-12-02
+
+### Changed
+- `mcp_bundle` floor raised to `^0.4.16` (expression integer literals are integers).
+- README rewritten against the published API, with links to samples, lessons and the magazine.
+
 ## 0.1.0 - 2026-06-25 - First release — data-interface layer (filesystem core)
 
 A policy-gated capability surface over persistent, addressable data stores.
